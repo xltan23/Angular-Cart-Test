@@ -1,0 +1,23 @@
+<h3>Cart</h3>
+
+@if (cart.length<=0) {
+    <h4>Your cart is empty</h4>
+}
+<!-- <div *ngIf="cart.length<=0">
+    <h4>Your cart is empty</h4>
+</div> -->
+
+@if (cart.length>0) {
+    @for (item of cart; track $index) {
+        <div>
+            <h4>{{item.quantity}} {{item.name}}</h4>
+            <button type="button" (click)="deleteItem($index)">Delete</button>       
+        </div>
+    }
+}
+<!-- <div *ngIf="cart.length>0">
+    <div *ngFor="let i of cart; let idx = index">
+        <h4>{{i.quantity}}x {{i.name}}</h4>
+        <button type="button" (click)="deleteItem(idx)">Delete</button>
+    </div>
+</div> -->

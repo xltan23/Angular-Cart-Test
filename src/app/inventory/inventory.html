@@ -1,0 +1,14 @@
+<h3>Inventory</h3>
+
+<!-- On click, item name is retrieved -->
+ @for (item of inventories; track $index) {
+    <div (click)="selected(item.name)">
+        <!-- Create Icon, Name and Add/Remove -->
+        <img src="fruits/{{item.imageUrl}}.png" width="50">
+        <span>{{item.name}}</span>
+        &nbsp;
+        <button type="button" (click)="addTo(1)">+</button>
+        <button type="button" (click)="addTo(-1)">-</button>
+    </div>
+ }
+<!-- Alternatively, we can create select option which chooses quantity to add -->
